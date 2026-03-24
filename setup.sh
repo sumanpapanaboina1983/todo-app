@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# Add custom plugin marketplace
+# Remove and re-add custom plugin marketplace
+claude plugin marketplace remove adlc-marketplace
 claude plugin marketplace add https://github.com/sumanpapanaboina1983/adlc-accelerator-kit-plugins
 
 # Jira environment variables (set these before running)
@@ -13,9 +14,9 @@ claude mcp add --transport http figma-desktop http://127.0.0.1:3845/mcp
 
 # Install Claude plugins
 # Backend (Spring Boot)
-claude plugin install https://github.com/sumanpapanaboina1983/adlc-accelerator-kit-plugins.git/plugins/adlc-springboot-backend
+claude plugin install adlc-springboot-backend
 
 # Frontend (React)
-claude plugin install https://github.com/sumanpapanaboina1983/adlc-accelerator-kit-plugins.git/plugins/adlc-react-frontend
+claude plugin install adlc-react-frontend
 
 echo "Setup complete: Jira configured, Figma MCP server added, plugins installed"
