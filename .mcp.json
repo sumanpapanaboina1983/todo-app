@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "jira": {
+      "command": "npx",
+      "args": ["-y", "@aashari/mcp-server-atlassian-jira"],
+      "env": {
+        "ATLASSIAN_SITE_NAME": "${JIRA_SITE_NAME}",
+        "ATLASSIAN_USER_EMAIL": "${JIRA_EMAIL}",
+        "ATLASSIAN_API_TOKEN": "${JIRA_API_TOKEN}"
+      },
+      "required": false,
+      "description": "Read Jira tickets for requirements and bug reports. Uses community Atlassian MCP server."
+    }
+  },
+  "mcpServersAlternatives": {
+    "_comment": "Alternative MCP servers if the primary ones don't meet requirements",
+    "jira-community": {
+      "command": "uvx",
+      "args": ["mcp-atlassian"],
+      "env": {
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_EMAIL}",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      },
+      "description": "Community Atlassian MCP server (alternative)"
+    }
+  }
+}
